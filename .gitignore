@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+backups/
+build/
+.venv/
+.DS_Store
+# Secrets: never commit
+.env
+credentials*.json
+*.pem
+*.key
+token*.json
+.claude/settings.local.json

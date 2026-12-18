@@ -1,0 +1,37 @@
+# Serve hand-built static HTML at clean URLs on a WordPress site.
+#
+# Paste these blocks into the site's root .htaccess ABOVE the "# BEGIN WordPress" block. WordPress rewrites
+# everything it doesn't recognise to index.php, so a rule placed after it never runs.
+#
+# Each page lives in its own folder in the web root, e.g. /campaign-page/index.html, and the rule maps the
+# pretty URL (with or without the trailing slash) to that file. [L] stops further rewriting, so WordPress never
+# sees the request. Keep each page in its own BEGIN/END block so it can be removed cleanly.
+#
+# Rollback for a page: delete its block. The WordPress page (if one exists at that URL) is served again.
+
+# BEGIN static: campaign-page
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^campaign-page/?$ /campaign-page/index.html [L]
+</IfModule>
+# END static: campaign-page
+
+# BEGIN static: partners
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^partners/?$ /partners-static/index.html [L]
+</IfModule>
+# END static: partners
+
+# A thank-you URL can point at a static page too:
+# BEGIN static: thank-you
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^thank-you/partners/?$ /partners-thank-you/index.html [L]
+</IfModule>
+# END static: thank-you
+
+# --- the WordPress block follows; leave it untouched ---
+# BEGIN WordPress
+# ...
+# END WordPress

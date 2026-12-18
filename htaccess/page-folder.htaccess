@@ -1,0 +1,12 @@
+# Optional: put this in a static page's own folder (e.g. /campaign-page/.htaccess).
+# Security headers for everything Apache serves under that folder. Rollback: delete this file.
+Options -Indexes
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=15552000"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Content-Security-Policy "frame-ancestors 'self'"
+# Start the full policy as report-only: violations show in the browser console and nothing is blocked.
+Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+</IfModule>
